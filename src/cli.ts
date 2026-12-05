@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Engine, type EngineEvent } from "./engine.js";
@@ -162,15 +161,4 @@ export async function main(argv: string[]): Promise<number> {
       console.log(HELP);
       return 1;
   }
-}
-
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
-  main(process.argv.slice(2)).then(
-    (code) => process.exit(code),
-    (err: Error) => {
-      console.error(`Error: ${err.message}`);
-      process.exit(1);
-    },
-  );
 }
